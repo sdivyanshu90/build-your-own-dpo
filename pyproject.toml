@@ -1,0 +1,51 @@
+# pyproject.toml
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "build-your-own-dpo"
+version = "0.1.0"
+description = "A from-scratch, numerically-stable implementation of the DPO loss family."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Build Your Own DPO" }]
+keywords = ["dpo", "rlhf", "preference-optimization", "pytorch", "llm"]
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+hf = [
+    "transformers>=4.36",
+    "datasets>=2.14",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "hypothesis>=6.0",
+]
+
+[tool.setuptools]
+packages = ["dpo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=dpo --cov-report=term-missing"
+# Make the top-level ``dpo`` package importable without an editable install.
+pythonpath = ["."]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+# Third-party packages without type stubs should not fail a strict run.
+ignore_missing_imports = true
